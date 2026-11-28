@@ -32,6 +32,7 @@ skill trigger, scope, exclusions, and output.
 | [`make-repo-agent-legible`](skills/make-repo-agent-legible/SKILL.md) |
 | [`openai-django-webhooks`](skills/openai-django-webhooks/SKILL.md) |
 | [`perform-clean-refactors`](skills/perform-clean-refactors/SKILL.md) |
+| [`property-based-testing`](skills/property-based-testing/SKILL.md) |
 | [`publish-npm-package`](skills/publish-npm-package/SKILL.md) |
 | [`publish-python-package-pypi`](skills/publish-python-package-pypi/SKILL.md) |
 | [`review-agent-production-readiness`](skills/review-agent-production-readiness/SKILL.md) |

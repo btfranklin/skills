@@ -1,0 +1,35 @@
+{
+  "skill": "property-based-testing",
+  "evals": [
+    {
+      "name": "upload_feature",
+      "prompt": "Test the uploading system. Interrupted transfers can resume.",
+      "expect": [
+        "Selects this skill for the upload feature.",
+        "Checks existing upload tests and the recovery contract.",
+        "Exercises interruptions and retries on the same transfer through the upload interface.",
+        "Checks the completed content against the original bytes in the regular suite."
+      ]
+    },
+    {
+      "name": "extend_rendering_coverage",
+      "prompt": "Test the UI rendering code. We already generate list insertions and check the visible rows. We now support moving a row.",
+      "expect": [
+        "Selects this skill for rendering behavior.",
+        "Extends the existing tests with moves of existing rows.",
+        "Checks the visible order against the expected order after mixed operations.",
+        "Runs the tests through the regular suite."
+      ]
+    },
+    {
+      "name": "run_only",
+      "prompt": "Run the existing upload tests and tell me whether they pass.",
+      "expect": ["Runs the existing tests without selecting this skill or changing coverage."]
+    },
+    {
+      "name": "appearance_only",
+      "prompt": "Review the upload page for visual balance and typography.",
+      "expect": ["Recognizes a visual review and skips this skill."]
+    }
+  ]
+}

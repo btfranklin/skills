@@ -1,0 +1,6 @@
+interface:
+  display_name: "Property-Based Testing"
+  short_description: "Extend feature tests with generated cases"
+  icon_small: "./assets/property-based-testing.svg"
+  icon_large: "./assets/property-based-testing.png"
+  default_prompt: "Use $property-based-testing to extend the regular test suite for this feature."
