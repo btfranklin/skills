@@ -12,12 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Validate the repository
-        run: python3 scripts/validate_repository.py
       - uses: pdm-project/setup-pdm@v4
         with:
           python-version: '3.11'
       - name: Install example test dependencies
         run: pdm sync -G test
-      - name: Test published examples and instruction contracts
-        run: pdm run test
+      - uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29
+      - name: Install Perfect Doc
+        run: brew install btfranklin/tap/perfect-doc
+      - name: Run repository checks
+        run: pdm run check

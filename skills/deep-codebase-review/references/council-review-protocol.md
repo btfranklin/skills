@@ -4,15 +4,13 @@ Use this protocol for a broad review that needs separate specialist reviews. The
 
 ## Activation
 
-- Use council mode for whole-repository reviews when sub-agents are available.
-- Also use it for substantial pull request or branch reviews.
+- Use council mode for whole-repository or substantial change reviews with independent questions that benefit from delegation.
 - Do not delegate a small-diff review.
 - Do not delegate a review when the user requests a solo review.
 - If delegation is not available, state this limit.
 - Continue with equivalent solo reviews unless the user required a council.
 - Before delegating, name the roles and their non-overlapping scopes.
-- Start with three or four specialists.
-- Add an optional role only when the scope needs it.
+- Start with the smallest group that can cover the independent questions. Add another role only for an uncovered area.
 
 ## Core Roles
 

@@ -2,7 +2,7 @@
 
 Use this reference only after concept approval. Use the approved image, user-supplied content, brand assets, and repository limits as authoritative references. Produce maintainable HTML and CSS. Do not recreate the interface as a screenshot.
 
-Read [visual-quality-and-ai-tells.md](visual-quality-and-ai-tells.md) again when you extract the visual system. Read it again during the final review.
+Read [visual-quality-and-ai-tells.md](visual-quality-and-ai-tells.md) if you did not load it during concept review. Use the applicable checks during extraction and final review.
 
 ## Output
 

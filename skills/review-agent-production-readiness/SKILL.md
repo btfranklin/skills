@@ -1,7 +1,7 @@
 ---
 name: review-agent-production-readiness
 description: >-
-  Review an OpenAI Agents SDK design, prototype, evaluation system, or deployment plan for production readiness. Assess architecture, tool safety, approvals, failures, evaluations, observability, rollout, cost, privacy, and human control. Do not use this skill as the source for current SDK syntax. Do not use it for systems without agents.
+  Review an OpenAI Agents SDK design, prototype, or deployment for production readiness. Assess evidence for tool authority, failure behavior, evaluation, operations, and rollout at the current stage.
 ---
 
 # Review Agent Production Readiness

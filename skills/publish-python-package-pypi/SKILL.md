@@ -1,7 +1,7 @@
 ---
 name: publish-python-package-pypi
 description: >-
-  Configure or troubleshoot PyPI publication for PDM packages with GitHub Actions and Trusted Publishing. Use this skill for the Python package in a mixed-language repository. Do not use it for applications or repositories without a Python distribution. Do not use it for generic CI, containers, or token uploads unless the user requests token uploads.
+  Configure or troubleshoot PyPI Trusted Publishing for a PDM package in GitHub Actions. Use for its wheel and source distribution, including the PyPI part of a coordinated release.
 ---
 
 # Publish Python Packages to PyPI
@@ -19,7 +19,7 @@ Build a PyPI publication process that follows the package's existing conventions
    - Keep ordinary repository permissions read-only.
    - Match the workflow filename, GitHub environment, and PyPI publisher mapping exactly.
 5. Keep CI, release-note generation, and package publication separate. Add optional release-note automation only when requested or already established by the repository.
-6. For a release to multiple registries, apply the applicable publishing skill to each registry. Derive all package versions from one approved release identity. Complete preflight for every wheel, source distribution, or other package file before any publisher runs.
+6. For a release to multiple registries, apply the applicable publishing skill to each registry. Use the approved package identity and version for each registry. Require lockstep versions only when the release plan or repository requires them. Complete preflight for every wheel, source distribution, or other package file before any publisher runs.
 7. Before publication, validate YAML, package builds, permissions, event semantics, and all manual GitHub and PyPI settings.
 8. Apply the authorization rule in Safety Rules before a live release action.
 9. If one registry accepts the release and another registry fails, preserve the successful immutable release. Retry only the failed publisher. Use the files that preflight preserved for that registry. Use the exact wheel and source distribution for PyPI. Use the exact tarball for npm. Do not rebuild the files. Do not publish the successful version again.

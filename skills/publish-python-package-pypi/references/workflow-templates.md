@@ -24,21 +24,45 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  preflight:
     runs-on: ubuntu-latest
-    environment: release
-    permissions:
-      id-token: write
     steps:
       - uses: actions/checkout@<verified-checkout-ref>
       - uses: pdm-project/setup-pdm@<verified-setup-pdm-ref>
         with:
           python-version: "<supported-python-version>"
+      - run: pdm sync <repository-test-install-options>
+      - run: pdm run <repository-check-command>
       - run: pdm build
+      - name: Check distribution files
+        shell: bash
+        run: |
+          compgen -G 'dist/*.whl' > /dev/null
+          compgen -G 'dist/*.tar.gz' > /dev/null
+      - uses: actions/upload-artifact@<verified-upload-artifact-ref>
+        with:
+          name: pypi-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@<verified-download-artifact-ref>
+        with:
+          name: pypi-distributions
+          path: dist
       - uses: pypa/gh-action-pypi-publish@<verified-publish-ref>
 ```
 
-Keep `id-token: write` at job scope. Add `fetch-depth: 0` only when the build requires repository history.
+Keep `id-token: write` in the upload job. Check out source and run build hooks in preflight. Use the repository's test dependency and check commands. Before the artifact upload, verify that every required wheel and source distribution exists and that the files match the intended package and version. Use these exact files for publication. Add `fetch-depth: 0` only when the build requires repository history.
 
 ## Package CI
 

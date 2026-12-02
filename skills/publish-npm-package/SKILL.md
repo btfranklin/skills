@@ -1,7 +1,7 @@
 ---
 name: publish-npm-package
 description: >-
-  Configure or troubleshoot npm package publication with GitHub Actions and npm Trusted Publishing. Use this skill for JavaScript or TypeScript packages. Also use it for the npm package in a mixed-language repository. Do not use it for applications or repositories without an npm package. Do not use it for generic CI, containers, or token publishing unless the user requests token publishing.
+  Configure or troubleshoot npm Trusted Publishing through GitHub Actions. Use for an npm package, including its first release or the npm part of a coordinated release.
 ---
 
 # Publish npm Packages
@@ -25,7 +25,7 @@ Build an npm publication process that follows the package's existing conventions
    - Determine whether npm permits Trusted Publishing configuration before the first publication.
    - If the first publication needs authentication, validate the exact tarball.
    - Apply the authorization rule in Safety Rules before the first publication.
-6. For a release to multiple registries, apply the applicable publishing skill to each registry. Derive all package versions from one approved release identity. Complete preflight for every package file before any publisher runs.
+6. For a release to multiple registries, apply the applicable publishing skill to each registry. Use the approved package identity and version for each registry. Require lockstep versions only when the release plan or repository requires them. Complete preflight for every package file before any publisher runs.
 7. Before publication, validate YAML, package metadata, archive contents, permissions, event semantics, and all manual GitHub and npm settings.
 8. If one registry accepts the release and another registry fails, preserve the successful immutable release. Retry only the failed publisher. Use the files that preflight preserved for that registry. Use the exact tarball for npm. Use the exact wheel and source distribution for PyPI. Do not rebuild the files. Do not publish the successful version again.
 9. After an authorized release, verify registry metadata, expected provenance, and a clean installation. Identify each external setting or publication result that you could not verify.

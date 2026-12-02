@@ -1,7 +1,7 @@
 ---
 name: django-pytest-performance-suite
 description: >-
-  Build Django performance regression tests with pytest-benchmark. Use for ORM, views, schema, transactions, or database backend behavior. Match the production database engine and topology. Do not use for one-time profiling, browser rendering, application performance monitoring, or non-Django services.
+  Add Django performance regression tests with pytest-benchmark. Match the production database engine and topology. Use for recurring checks of ORM, views, schema, transactions, or database backend behavior.
 ---
 
 # Django Pytest Performance Suite
@@ -11,11 +11,11 @@ description: >-
 1. Inspect the existing Django, database, pytest, command, and CI conventions. Record the production backend, driver, engine version, topology, relevant options, and workload scale.
 2. Choose important uncached work. It can include ORM queries, builders, read models, request wrappers, and serializers. It can also include admin paths, migrations, schema operations, transactions, or database backend behavior.
 3. Define the database-fidelity contract before you implement tests. Reproduce the applicable production engine and access mode. Document each deliberate approximation. Do not use an approximation to make claims about production latency.
-4. Create a separate performance test group. Give it dedicated settings, a marker, commands, and on-demand CI. Keep it out of the default unit-test run.
+4. Reuse the existing performance group and runner when they meet the test contract. Create an isolated group only when one is missing and setup is in scope. Keep performance cases out of the default unit-test run.
 5. Seed realistic scenarios in a deterministic way. Fix time, identifiers, random values, ordering, and external side effects. Build expensive data outside benchmark rounds.
-6. Check correctness before you measure time. Use direct assertions, normalized snapshots, or summary hashes to check the required results. Then enforce a query or operation limit for the measured layer.
+6. Check correctness before you measure time. Use direct assertions, normalized snapshots, or summary hashes to check the required results. Enforce a query limit for database work. For other work, use an operation limit when a deterministic count reflects the measured cost.
 7. Benchmark stable work with `pytest-benchmark`. Exclude setup and instrumentation unless their cost is the explicit subject of the case.
-8. Calibrate time limits only from repeated clean runs on a stable, representative runner. If that runner is not available, record timing results without enforcement. Continue to enforce deterministic correctness checks and query or operation limits. Report the unavailable runner and each deliberate approximation.
+8. Calibrate time limits only from repeated clean runs on a stable, representative runner. If that runner is not available, record timing results without enforcement. Continue to enforce deterministic correctness checks and any applicable query or operation limits. Report the unavailable runner and each deliberate approximation.
 9. Keep correctness updates and time-baseline acceptance as separate maintenance actions. Add a coverage registry only for a limited family of interfaces where missing coverage is a known risk.
 
 Use the repository's package manager and task runner. Preserve existing test conventions unless they prevent an isolated, reproducible performance test group.

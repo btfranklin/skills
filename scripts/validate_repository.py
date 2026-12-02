@@ -11,6 +11,7 @@ from urllib.parse import unquote
 
 
 DESCRIPTION_LIMIT = 1024
+NAME_LIMIT = 64
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MARKDOWN_LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 README_SKILL_PATTERN = re.compile(r"^\| \[`([^`]+)`\]\(([^)]+)\) \|$", re.MULTILINE)
@@ -164,7 +165,7 @@ def main() -> int:
             errors.append(f"{skill_file}: {exc}")
             metadata = {}
 
-        if not NAME_PATTERN.fullmatch(skill_name):
+        if len(skill_name) > NAME_LIMIT or not NAME_PATTERN.fullmatch(skill_name):
             errors.append(f"{skill_directory}: directory name is invalid")
         if metadata.get("name") != skill_name:
             errors.append(f"{skill_file}: name must equal the directory name {skill_name!r}")

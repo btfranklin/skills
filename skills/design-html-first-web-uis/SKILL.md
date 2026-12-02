@@ -1,7 +1,7 @@
 ---
 name: design-html-first-web-uis
 description: >-
-  Design or implement an HTML-first web interface. Use native browser features, progressive enhancement, server-rendered updates, and minimal JavaScript. Do not use for visual design, framework architecture, games, or browser debugging.
+  Build web forms, links, and interactions that work with native HTML. Use progressive enhancement and server-rendered updates. Use for HTML-first implementation, including a working baseline without JavaScript.
 ---
 
 # Design HTML-First Web UIs

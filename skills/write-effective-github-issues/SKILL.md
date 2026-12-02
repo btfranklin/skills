@@ -1,6 +1,7 @@
 ---
 name: write-effective-github-issues
-description: "Write, revise, or review GitHub issues for AI agents. Use when asked to draft a ticket, improve an issue, or clarify its scope and acceptance criteria. Explain product value, architecture, implementation, and sufficient verification. Do not use to implement an issue or review code."
+description: >-
+  Draft, revise, or review a GitHub issue for implementation by a coding agent. State the desired behavior and sufficient acceptance checks. Match design and verification detail to the change.
 ---
 
 # Write Effective GitHub Issues
@@ -62,18 +63,7 @@ Include the main success case and relevant regression or failure cases. Avoid an
 
 **Required checks:** Name the applicable repository checks and any focused verification. Use verified commands when available. Preserve mandatory checks and review gates. Report missing setup as a blocker to the affected check; do not invent a command or claim a pass.
 
-**Validation limits:** Identify checks that add little value for this issue. Keep validation limits separate from changes that are outside scope. Select only relevant examples from this list:
-
-- Duplicate tests for behavior that existing tests adequately cover.
-- Tests that repeat internal implementation details without checking behavior.
-- Speculative input combinations unrelated to supported use or a concrete risk.
-- Broad performance, security, or compatibility investigations unrelated to the change.
-- New test infrastructure for a change that existing tools can verify.
-- Repeated successful checks without a relevant change or an unresolved concern.
-
-Do not use these limits to dismiss a known defect or omit required verification. Do not use arbitrary time limits or test counts as substitutes for sufficient evidence.
-
-**Completion rule:** State that implementation is complete when the acceptance cases pass, required checks and review gates are satisfied, and no known defect prevents the intended outcome. After that point, stop testing and investigation. Expand validation only when a failure, relevant code change, or concrete unresolved risk justifies it. State why the extra check is needed and what result will resolve the concern. Rerun affected checks after a correction; repeat broader checks only when required or justified by the change.
+State a validation limit only when it prevents foreseeable extra work. Preserve required checks and verification for concrete risks. State that implementation is complete when the acceptance cases and required checks pass.
 
 Instruct the implementer to report any required check that cannot run and the reason. Missing verification does not count as a pass. Keep unrelated findings outside the issue unless they prevent its outcome.
 

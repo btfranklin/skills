@@ -1,7 +1,7 @@
 ---
 name: deep-code-elegance-and-beauty-review
 description: >-
-  Review one project for code elegance, beauty, developer joy, clarity, language conventions, naming, and locality. Evaluate the maintenance experience. Do not use this skill for defect, security, small-change, or visual UI reviews. Do not combine it with deep-codebase-review unless the user requests both skills.
+  Review code for elegance, naming, locality, and ease of change. Support judgments with representative call sites. Use for project-wide design experience. Exclude defect, security, small-diff, and visual UI reviews.
 ---
 
 # Deep Code Elegance and Beauty Review
@@ -12,7 +12,7 @@ Review the design and maintenance experience of one project. Support subjective 
 
 ### 1. Enter the project
 
-- Use the active project when its identity is clear. Otherwise, ask the user to select one project.
+- Use each project the user names. Assess each named project on its own evidence. If the user names no project, use the active project when its identity is clear. Ask only when the scope is unclear.
 - Read repository instructions and relevant project documents. These can include the README, architecture, roadmap, and package documents.
 - Scan the tree. Identify the primary modules and boundaries. Infer the intended structure before you assess it.
 - Record a provisional first impression after this initial review and before detailed verification.
@@ -28,7 +28,7 @@ Review the design and maintenance experience of one project. Support subjective 
 
 ### 3. Ground the experience
 
-- Connect positive and negative assessments to comprehension, confidence, maintenance effort, language suitability, or developer joy.
+- Connect positive and negative assessments to comprehension, confidence, maintenance effort, or language suitability.
 - Separate beauty, maintenance difficulty, and personal preference. Do not classify preferences as defects.
 - Inspect representative callers before judging names or API ownership. Show a before-and-after expression for a meaningful naming recommendation.
 - Trace one or two likely changes from project evidence. Separate documented plans from assumptions. Compare a small adjustment with retaining the current design.

@@ -35,7 +35,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run <repository-check-command>
-      - run: npm pack --pack-destination release-dist
+      - run: |
+          mkdir -p release-dist
+          npm pack --pack-destination release-dist
       - uses: actions/upload-artifact@<verified-upload-artifact-ref>
         with:
           name: npm-package
@@ -118,7 +120,7 @@ In this section, a package file is the file that a registry accepts. The npm pac
 - Do not claim transactional publication across registries.
 - If one publisher succeeds and another fails, preserve the successful immutable version.
 - Recover only the failed publisher from the preserved package file.
-- verify each registry and isolated consumer independently after publication.
+- Verify each registry and isolated consumer independently after publication.
 
 ## npm package checks
 

@@ -1,6 +1,7 @@
 ---
 name: architecture-first-implementation
-description: "Implement a feature, bug fix, or refactor after checking its architectural fit. Use for issues, legacy tickets, or direct coding requests that need decisions about component responsibilities or interfaces. Plan, implement, and verify against focused acceptance cases. Do not use for issue writing, planning-only requests, repository audits, or mechanical edits."
+description: >-
+  Implement a feature, fix, or refactor that changes component ownership, state, or an interface. Verify the design against the existing code and test the required behavior. Use a direct edit for mechanical changes.
 ---
 
 # Architecture First Implementation
@@ -46,13 +47,13 @@ Give a concise plan that connects these points:
 
 For a small change, a few sentences can cover these points. For work across components, explain the relevant interactions and contract changes.
 
-State which changes are outside scope and which checks add no value. Keep these exclusions specific to the task.
+State an exclusion only when it resolves a plausible scope or verification question.
 
 If the code conflicts with an issue's proposed method, explain the evidence and adapt the method within the stated requirements. Do not silently weaken requirements or acceptance criteria to fit the code. Seek clarification when resolving the conflict would change the requested outcome or scope.
 
 ## Define acceptance cases and validation limits
 
-Reuse supplied cases when they are adequate. Add missing cases only for required outcomes or concrete risks. Each case must state a starting condition, action or trigger, expected result, and verification method. Use a compact list or table when useful.
+Reuse supplied cases when they are adequate. Add missing cases only for required outcomes or concrete risks. State any starting condition that changes the result. Tie each expected result to a verification method. Use a sentence, list, or table that fits the change.
 
 Prefer observable behavior to internal implementation details. Identify existing tests that already provide sufficient coverage. Add focused regression tests when they protect the changed behavior. Do not require a new automated test for every case or for a reversible, low-impact change that a direct check adequately verifies.
 

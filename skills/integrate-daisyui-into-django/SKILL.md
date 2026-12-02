@@ -1,7 +1,7 @@
 ---
 name: integrate-daisyui-into-django
 description: >-
-  Integrate or refactor Tailwind CSS and DaisyUI in a Django application. Define the asset pipeline, file ownership, theme tokens, migration process, and verification. Do not use for one template edit, non-Django work, visual design, or backend-only work.
+  Install or migrate Tailwind CSS and DaisyUI in Django. Configure the asset pipeline, theme, or requested pages. Use the existing pipeline when it supports the change.
 ---
 
 # Integrate DaisyUI into Django
@@ -14,7 +14,7 @@ description: >-
 4. Choose one CSS entrypoint and one deterministic build command. Include all template sources in content detection. Send generated assets through Django's established static-file handling.
 5. Define file ownership. Django templates contain semantics and server data. The CSS entrypoint contains framework imports and intentional overrides. Reusable template components contain repeated markup. Scripts contain only behavior that native HTML cannot provide.
 6. Define semantic theme tokens before component-specific styles. Add theme switching only when the user requests it. Define the default theme and persistence policy. Define the behavior when scripts are unavailable.
-7. Migrate one representative page before you migrate all pages. Verify the new pipeline and component convention. Then migrate the remaining pages. Remove replaced assets and configuration only after the replacements pass the required checks.
+7. Verify the pipeline with a representative page in scope. Migrate additional pages only when the request includes them. Remove replaced assets and configuration after the replacements pass the required checks.
 8. Validate the development build, CI build, production build, and collected assets. Check accessibility and representative rendered pages.
 
 ## Decisions

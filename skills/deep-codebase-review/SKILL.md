@@ -1,7 +1,7 @@
 ---
 name: deep-codebase-review
 description: >-
-  Review an entire repository, its architecture, technical debt, or a substantial branch. Produce findings about boundaries, lifecycle, concurrency, duplication, tests, plans, and maintenance. Do not use this skill for small changes, narrow defects, or visual UI review. Do not use it for repository guidance or an OpenAI Agents SDK production review.
+  Review a whole repository or substantial change for architecture, lifecycle, concurrency, tests, and maintenance risk. Report evidence and consequences. Exclude small diffs, visual design, and writing repository guidance.
 ---
 
 # Deep Codebase Review
@@ -49,7 +49,7 @@ When the harness lets you choose a model, use a model that has high code-analysi
 
 ## Council Mode
 
-Use a small group of sub-agents by default for whole-repository reviews. Also use the group for substantial pull request or branch reviews. Use the group only when sub-agents are available. Load [references/council-review-protocol.md](references/council-review-protocol.md) before you delegate work.
+Use sub-agents when the scope contains independent questions that benefit from separate reviews. Use a solo review for a small complete repository when one reviewer can cover the scope. Load [references/council-review-protocol.md](references/council-review-protocol.md) before you delegate work.
 
 If sub-agents are not available, state this limit. Continue with the same role-based reviews. Stop for confirmation only when the user required a council. Do not paste the specialist reports. Verify their evidence and combine it into one assessment.
 

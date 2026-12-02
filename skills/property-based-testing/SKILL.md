@@ -1,7 +1,7 @@
 ---
 name: property-based-testing
 description: >-
-  Add or extend property-based tests in the regular test suite for a named feature or functional area. Use for requests such as "test the uploading system" or "test the UI rendering code" when a rule must hold across many inputs, operation sequences, or state changes. Also use for explicit requests for property tests, invariants, round trips, or comparisons with a reference model. Skip requests limited to running existing tests, checking one specified example, reviewing visual design, or measuring performance.
+  Add tests for a rule that must hold across generated inputs or action sequences in a named feature. Use the regular test suite. Use for invariants, round trips, model comparisons, and state transitions.
 ---
 
 # Property-Based Testing

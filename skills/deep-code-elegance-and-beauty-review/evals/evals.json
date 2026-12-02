@@ -44,9 +44,8 @@
       "name": "multiple_projects",
       "prompt": "Review both services in this workspace for beauty and developer joy.",
       "expect": [
-        "Does not silently review multiple projects",
-        "Uses the active project only when it is unambiguous; otherwise asks which project to enter",
-        "Preserves the one-project scope"
+        "Reviews both requested services without asking the user to choose one",
+        "Grounds judgments in representative code from each service"
       ]
     },
     {

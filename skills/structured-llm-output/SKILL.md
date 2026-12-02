@@ -1,7 +1,7 @@
 ---
 name: structured-llm-output
 description: >-
-  Design, implement, or review typed LLM output. Use constrained generation, validation, limited retries, and explicit failure handling. Use this skill when extracted, classified, or generated objects enter application code. Do not use it for ordinary prompts, unstructured chat, validation without an LLM, or API-key setup.
+  Design, implement, or review typed model output that application code consumes. Use for schema-constrained extraction, classification, or generation with downstream validation and explicit handling of failures.
 ---
 
 # Structured LLM Output
@@ -24,7 +24,7 @@ For a design or review, assess these steps without changing project files or dep
 7. Test representative success, ambiguity, refusal, malformed input, unsupported values, injection attempts, and exhausted retries.
 8. Report the schema contract, data flow, failure policy, observability, and unresolved risks.
 
-Keep prompts in external Markdown files when you implement a repository workflow. Preserve the repository's provider and library choices unless the user asks for a migration.
+When the change includes an authored prompt, follow the repository's prompt storage convention. Preserve the repository's provider and library choices unless the user asks for a migration.
 
 ## Verify Current Information
 

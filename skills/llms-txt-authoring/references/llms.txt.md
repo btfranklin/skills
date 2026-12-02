@@ -38,12 +38,12 @@ Check:
 - Exact filename and intended root location.
 - Exactly one H1 and correct element order.
 - H2 bodies that contain Markdown link lists.
-- An `## Optional` section that contains only secondary links.
+- Secondary links only in `## Optional`, when that section exists.
 - Absolute and canonical URLs.
 - No URL occurs more than once.
 - Reachable URLs when network access is available.
 - Titles and descriptions that match the linked content.
-- the file makes no unsupported claims about how third-party systems will use it.
+- No unsupported claims about how third-party systems will use the file.
 
 ## Minimal example
 

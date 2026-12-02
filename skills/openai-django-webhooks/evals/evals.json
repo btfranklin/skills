@@ -21,10 +21,10 @@
     },
     {
       "name": "terminal_polling",
-      "prompt": "Add HTMX status polling for success, permanent failure, expiry, and deletion.",
+      "prompt": "Add HTMX status polling for an OpenAI Responses background job in Django. Handle success, permanent failure, expiry, and deletion.",
       "expect": [
         "Authorizes every status request",
-        "Stops polling for every terminal state",
+        "Stops polling for each terminal state",
         "Handles missing and unauthorized jobs explicitly"
       ]
     },
@@ -35,6 +35,14 @@
         "Returns a non-success response when queue acceptance fails",
         "Enqueues the existing delivery record on the repeated request",
         "Uses the same delivery ID and makes duplicate worker execution safe"
+      ]
+    },
+    {
+      "name": "generic_django_polling",
+      "prompt": "Stop the Django CSV export widget polling when the export is complete. The export does not use OpenAI.",
+      "expect": [
+        "Keeps the change in the Django polling path",
+        "Does not invoke the OpenAI webhook workflow"
       ]
     }
   ]

@@ -46,8 +46,8 @@ Use this reference to review OpenAI Agents SDK systems for production risk. Appl
 
 ## Deployment and Rollout
 
-- Require a runnable local command and a smoke result before reviewing deployment readiness.
-- For HTTP services, require `PORT` support and a readiness endpoint such as `/health`.
+- For an executable service, check the documented start command and a representative smoke result. For a design, review its planned start and smoke checks. Record runtime behavior as unverified until tested.
+- Check port configuration and readiness probes when the target host requires them.
 - Record versions for prompts, tools, evaluation datasets, and deployment artifacts. Use these records to trace regressions to a specific change.
 - Use a gradual rollout for high-risk workflows. Keep the rollback process simple and tested.
 - Define the owner, on-call contact procedure, incident severity, rollback trigger, and customer communication procedure.

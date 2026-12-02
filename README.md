@@ -108,7 +108,7 @@ acceptance, missing invoice values, currency conflicts, and arithmetic errors.
 Specific instruction checks protect the database-engine rule and optional-skill
 fallback. These are contract checks, not automated writing-style checks.
 
-CI runs both the repository validator and these checks. The checks do not call a
+CI runs the aggregate check, including the offline documentation check. These checks do not call a
 model or an external service. They do not replace Django integration tests,
 provider tests, or agent-level evaluations from `evals/evals.json`. Run those
 evaluations in the target agent harness and record the inputs, tool calls,

@@ -20,6 +20,22 @@
       ]
     },
     {
+      "name": "approved_concept_to_guide",
+      "prompt": "I approved concept B yesterday. Turn that concept into an HTML style guide and demo.",
+      "expect": [
+        "Uses the selected concept to make the guide and demo",
+        "Does not require three new concepts or a second approval"
+      ]
+    },
+    {
+      "name": "authorized_implementation_after_guide",
+      "prompt": "Use the approved concept to create the style guide and then implement the settings screen.",
+      "expect": [
+        "Verifies the guide first",
+        "Implements the requested screen without asking the user to make a separate request"
+      ]
+    },
+    {
       "name": "approved_direction_boundary",
       "prompt": "I already supplied and approved the design. Implement this small component change.",
       "expect": [

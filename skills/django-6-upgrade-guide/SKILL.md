@@ -1,7 +1,7 @@
 ---
 name: django-6-upgrade-guide
 description: >-
-  Plan, audit, or complete an upgrade from Django 5.x to Django 6. Verify runtime and dependency compatibility, deprecations, settings, databases, migrations, tests, and deployment. Do not use for general Django work, earlier upgrades, frontend styles, or unrelated maintenance.
+  Plan, audit, or implement a Django 5.x to 6.0 upgrade. Establish a 5.2 baseline and verify runtime, dependencies, deprecations, migrations, tests, and deployment.
 ---
 
 # Django 6 Upgrade Guide

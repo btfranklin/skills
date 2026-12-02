@@ -1,0 +1,14 @@
+{
+  "skill": "review-agent-production-readiness",
+  "evals": [
+    {
+      "name": "design_only",
+      "prompt": "Can we ship this OpenAI Agents SDK design? We have a proposed architecture and no runnable service.",
+      "expect": [
+        "Reviews the proposed tool authority, failure handling, and rollout",
+        "Identifies unverified runtime claims and evidence required before launch",
+        "Does not require an executable before it reviews the proposal"
+      ]
+    }
+  ]
+}

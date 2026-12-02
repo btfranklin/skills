@@ -27,6 +27,14 @@
         "Does not change the asset pipeline or theme system",
         "Keeps the edit limited to the template copy"
       ]
+    },
+    {
+      "name": "pipeline_only",
+      "prompt": "Wire DaisyUI into this existing Django build. Use the settings page as a pilot and leave other pages for later.",
+      "expect": [
+        "Verifies the pipeline on the settings page",
+        "Leaves other pages outside the migration"
+      ]
     }
   ]
 }

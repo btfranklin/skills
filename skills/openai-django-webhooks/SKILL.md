@@ -1,7 +1,7 @@
 ---
 name: openai-django-webhooks
 description: >-
-  Build or debug asynchronous OpenAI Responses API workflows in Django. Use this skill for background requests, signed webhooks, response correlation, persistence, and HTMX status polling. Do not use it for generic OpenAI calls, non-Django consumers, other webhook providers, or frontend-only polling.
+  Build or debug a Django endpoint and worker for OpenAI Responses webhooks. Verify signatures, record deliveries, and resume background jobs. Include status polling when it depends on an OpenAI job.
 ---
 
 # OpenAI Django Webhooks

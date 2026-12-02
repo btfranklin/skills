@@ -1,0 +1,20 @@
+{
+  "skill": "llms-txt-authoring",
+  "evals": [
+    {
+      "name": "minimal_file",
+      "prompt": "Validate this site-root llms.txt containing only `# Example Project`.",
+      "expect": [
+        "Accepts a single H1 as a valid minimal file",
+        "Does not require optional content or link sections"
+      ]
+    },
+    {
+      "name": "robots_only",
+      "prompt": "Revise this robots.txt to disallow a path.",
+      "expect": [
+        "Does not invoke llms-txt-authoring or add an llms.txt file"
+      ]
+    }
+  ]
+}
