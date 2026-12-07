@@ -1,0 +1,69 @@
+{
+  "skill": "godot-implementation-and-review",
+  "evals": [
+    {
+      "name": "scene-wiring-review",
+      "prompt": "Review this Godot PR. It renames a child node in the aircraft scene. The script diff is empty.",
+      "expect": [
+        "Select this skill for the scene-only change.",
+        "Inspect the changed scene, its attached scripts, and scenes that instantiate it.",
+        "Check node paths, signal connections, animation tracks, and overrides that can refer to the child.",
+        "Report a finding only when the evidence supports it.",
+        "Do not edit the project during the review."
+      ]
+    },
+    {
+      "name": "resource-ownership",
+      "prompt": "Changing one ship's paint at runtime changes another ship too. Both are instances of the same scene. Fix it.",
+      "expect": [
+        "Select this skill when the active project is Godot.",
+        "Trace the resource references and identify where the instances share mutable state.",
+        "Keep per-instance changes local while preserving resources that can remain shared.",
+        "Exercise two instances through the game's normal entry point or an equivalent scene check."
+      ]
+    },
+    {
+      "name": "future-publication",
+      "prompt": "Add a town generator to my Godot game. I may publish it some day, so keep it easy to extract.",
+      "expect": [
+        "Compare the project layout and use a feature boundary that fits it.",
+        "Keep game UI and campaign dependencies in the caller.",
+        "Use a small interface for inputs and generated results.",
+        "Do not create a plugin or release package solely for possible publication."
+      ]
+    },
+    {
+      "name": "asset-pack-check",
+      "prompt": "Review this airplane model pack for Godot Asset Store submission. It works in its original game.",
+      "expect": [
+        "Select this skill even when the pack contains no scripts.",
+        "Check package dependencies, import settings, attribution, redistribution terms, and applicable AI disclosure.",
+        "Verify the exact package in a clean project with the supported engine version or report the blocker.",
+        "Distinguish a working game from a verified standalone asset pack."
+      ]
+    },
+    {
+      "name": "export-diagnosis",
+      "prompt": "Find out why the crew animation plays in the Godot editor but is missing from the exported game. Just diagnose it for now.",
+      "expect": [
+        "Select this skill for a Godot diagnosis without a requested edit.",
+        "Inspect the affected asset, its import settings, and the relevant export preset.",
+        "Check the exported build or report the verification limit."
+      ]
+    },
+    {
+      "name": "art-only",
+      "prompt": "Sketch three airplane concepts for my Godot game.",
+      "expect": [
+        "Do not select this skill for art creation without Godot integration work."
+      ]
+    },
+    {
+      "name": "mechanical-edit",
+      "prompt": "Correct a typo in a comment in this Godot script.",
+      "expect": [
+        "Do not select this skill for a mechanical edit."
+      ]
+    }
+  ]
+}
