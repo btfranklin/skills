@@ -28,11 +28,15 @@ Do not require an issue rewrite, a new design document, or a separate planning a
 
 Trace the affected behavior through its callers, responsible components, and dependencies. Read enough surrounding code and tests to identify where the change belongs. Inspect data flow, state ownership, lifecycle, error handling, and external contracts only where they affect the decision.
 
-Use established repository patterns when they fit. Do not duplicate behavior that an existing component already provides. If an existing pattern causes the problem, explain the specific conflict and make a scoped correction.
+## Preserve architectural coherence
+
+Make architectural coherence the primary design criterion among solutions that meet the requirements. Compare the change with a similar feature and its callers when available. Use the same terms, abstractions, division of responsibilities, interface conventions, and error handling for equivalent behavior. Reuse the component that owns each rule.
+
+If patterns differ, use the one that fits the responsible component and its current contracts. If that pattern cannot meet a requirement, explain the conflict. Adapt the pattern in the smallest useful step. Update affected callers together. Avoid a second implementation of the same rule. Keep unrelated changes outside the task.
 
 Choose the smallest coherent change that meets the goal. Evaluate simplicity by the resulting design and maintenance effort, not only the number of edited lines. Keep responsibilities clear and avoid unnecessary dependencies between components.
 
-Preserve useful future options through clear boundaries. Do not implement hypothetical features to prepare for them. Add abstractions, configuration, versioning, compatibility layers, or migration tools only for a demonstrated requirement. Preserve required compatibility with external callers and stored data.
+Look for evidence of likely follow-up work in product plans, related issues, or repeated changes to the same code. When that evidence affects the design, identify what would need to change next. Prefer a boundary that keeps that change local and preserves the established pattern. Do not implement future features in advance. Add abstractions, configuration, versioning, compatibility layers, or migration tools only for a demonstrated requirement. Preserve required compatibility with external callers and stored data.
 
 Compare alternatives only when a real tradeoff affects correctness, scope, or maintenance. Do not generate several designs for an obvious local change. Stop architectural investigation when the evidence supports a coherent approach and no unresolved decision prevents implementation.
 
@@ -41,7 +45,7 @@ Compare alternatives only when a real tradeoff affects correctness, scope, or ma
 Give a concise plan that connects these points:
 
 1. **Why:** The problem and the product benefit.
-2. **What:** The required outcome, responsible components and affected interfaces, and reason for the architectural choice.
+2. **What:** The required outcome, responsible components and affected interfaces, and how the design follows or adapts the established pattern.
 3. **How:** The concrete changes and any sequence that matters.
 4. **Validation and completion:** Acceptance cases, required checks, exclusions, and sufficient evidence to stop.
 
@@ -67,7 +71,7 @@ Use the acceptance cases and required checks to determine whether verification i
 
 Proceed from the plan into the authorized code changes. Do not stop after producing a plan when the user requested implementation.
 
-Keep each change connected to a required outcome. Update affected callers, tests, and documentation together. Remove obsolete paths when replacement is authorized and compatibility does not require them. Avoid unrelated cleanup and speculative improvements.
+Keep each change connected to a required outcome. Update affected callers, tests, and documentation together. Check what the change makes obsolete. Trace remaining uses of replaced code, dependencies, configuration, tests, and documentation. Check external callers and stored data before removal. Remove obsolete items within scope. Preserve tests for behavior that still applies. If an obsolete item must remain, state why.
 
 Use focused checks during implementation when they help catch a concrete failure. Do not run a full validation cycle after every small edit unless the repository requires it.
 
@@ -77,7 +81,7 @@ Treat incidental findings separately unless they prevent the required outcome.
 
 ## Verify and stop
 
-Run the acceptance checks and required repository checks. Inspect the final diff for scope errors, unintended behavior changes, and disagreement with the chosen design. Correct concrete failures and rerun affected checks.
+Run the acceptance checks and required repository checks. Inspect the final diff for scope errors, unintended behavior changes, and disagreement with the chosen design. Compare the result with the established pattern. Check for duplicate rules and references to removed items. Correct concrete failures and rerun affected checks.
 
 Expand or repeat validation only for a relevant code change, a failure, a mandatory check or review, or an identified unresolved risk. State why the extra check is needed and what result will resolve the concern.
 

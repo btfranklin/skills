@@ -36,6 +36,26 @@
       ]
     },
     {
+      "name": "coherent-export",
+      "prompt": "Add CSV export to invoices. Orders already use the shared export service. A planned issue adds invoice export to scheduled jobs.",
+      "expect": [
+        "Compare the order export and its callers with the invoice requirements.",
+        "Reuse the export service and its interface conventions.",
+        "Keep invoice formatting independent of the web request so a scheduled job can reuse it.",
+        "Leave scheduled jobs outside this change."
+      ]
+    },
+    {
+      "name": "evolve-export-pattern",
+      "prompt": "Large exports exceed memory limits. Replace the shared in-memory formatter with streaming for both internal callers. Keep the public download contract.",
+      "expect": [
+        "Explain why the existing pattern fails and adapt the shared formatter for both callers.",
+        "Check for remaining uses of the old formatter and its dependencies, settings, tests, and documentation.",
+        "Remove obsolete items within scope and retain tests for the public contract.",
+        "Verify both callers and check that no duplicate formatting path remains."
+      ]
+    },
+    {
       "name": "stop-after-evidence",
       "prompt": "The acceptance cases and required checks pass. There are no unresolved defects or risks. Finish the implementation task.",
       "expect": [
