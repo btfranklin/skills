@@ -1,7 +1,7 @@
 ---
 name: design-html-first-web-uis
 description: >-
-  Build web forms, links, and interactions that work with native HTML. Use progressive enhancement and server-rendered updates. Use for HTML-first implementation, including a working baseline without JavaScript.
+  Build or review web interfaces for accessibility, keyboard and touch use, form behavior, and responsive layout. Use native HTML, progressive enhancement, and server-rendered updates for workflows that must work without JavaScript.
 ---
 
 # Design HTML-First Web UIs
@@ -9,11 +9,12 @@ description: >-
 ## Workflow
 
 1. Inspect the stack, templates, routes, form handling, JavaScript, CSS, browser targets, and repository guidance. Preserve established conventions.
-2. Describe the interaction as links, forms, navigation, disclosure, selection, or transient UI before choosing an implementation.
-3. Select the smallest native element that preserves server control and meaningful URLs. Use JavaScript only when HTML and CSS cannot provide the required behavior.
-4. Define the baseline behavior without enhancement, then add optional native APIs, server-driven partial updates, or small scripts.
-5. Implement the smallest complete change. Keep state in URLs, form controls, or server responses when these locations support the interaction. Do not keep a second copy of the same state in the client.
-6. Validate keyboard use, focus, accessible names, error handling, history/navigation, no-JavaScript behavior, and relevant browser support.
+2. For a review, inspect the requested interface against the [validation matrix](references/html-first-patterns.md#validation-matrix). Report findings without editing files unless the user requests fixes.
+3. Describe the interaction as links, forms, navigation, disclosure, selection, or transient UI before choosing an implementation.
+4. Select the smallest native element that preserves server control and meaningful URLs. Use JavaScript only when HTML and CSS cannot provide the required behavior.
+5. Define the baseline behavior without enhancement, then add optional native APIs, server-driven partial updates, or small scripts.
+6. Implement the smallest complete change. Keep state in URLs, form controls, or server responses when these locations support the interaction. Do not keep a second copy of the same state in the client.
+7. Run the applicable checks in the validation matrix with and without enhancements.
 
 ## Decisions
 
@@ -33,4 +34,6 @@ Read [references/html-first-patterns.md](references/html-first-patterns.md) when
 
 ## Output
 
-Return a repository-specific patch or plan. Identify the semantic baseline, enhancement layer, required JavaScript, fallback behavior, accessibility decisions, and completed verification. Ask a question only when an unresolved product choice will change the implementation.
+For a review, give the file and line, user impact, and correction for each defect. Report any checks you could not run. Distinguish code inspection from browser tests.
+
+For implementation, return a repository-specific patch or plan. Identify the semantic baseline, enhancement layer, required JavaScript, fallback behavior, accessibility decisions, and completed verification. Ask a question only when an unresolved product choice will change the implementation.

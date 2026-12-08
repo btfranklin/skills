@@ -46,11 +46,34 @@ Do not keep separate copies of the same domain state in HTML, JavaScript, and th
 
 ## Validation matrix
 
-- Keyboard-only completion, including predictable focus after open, close, validation, and replacement
-- Accessible names, landmarks, headings, labels, descriptions, and error associations
-- Screen-reader state changes only where native announcements are insufficient
-- No-JavaScript or failed-script completion of the primary task
-- Back, forward, refresh, copied URLs, modified link clicks, and duplicate form submission
-- Reduced motion, zoom/reflow, touch targets, and narrow viewports
-- Supported-browser behavior verified from current primary documentation
-- Server errors, timeouts, stale partial responses, and interrupted network requests
+Apply the checks that match the task. For a review, use the project requirements to determine which workflows must work without JavaScript.
+
+### Keyboard and assistive technology
+
+- Complete the task with the keyboard. Use the built-in keyboard behavior of native controls.
+- Check that sticky headers and fixed footers do not hide the focus indicator. Check focus order after a dialog closes or an update replaces content.
+- Check heading order and landmarks. Provide a way to skip repeated navigation.
+- Check accessible names for controls, including buttons that contain only an icon. Hide decorative icons from assistive technology.
+- Check text alternatives for informative images. Use empty alt text for decorative images.
+- Check that assistive technology announces important changes once. Add a live region only if native feedback is insufficient.
+
+### Forms and recovery
+
+- Associate each field with a label. Check that a click on a checkbox or radio label selects the control.
+- Check field names, input types, mobile keyboard layouts, and autocomplete values. Permit paste.
+- Submit invalid data. Preserve valid entries. Associate each error with its field. Direct focus to the error summary or the first invalid field when necessary.
+- Test repeated submission, timeouts, and server errors. Check that users can identify a pending request and retry a failed request safely.
+- Check for data loss when users leave an unsaved form. Provide confirmation or an undo action for destructive changes.
+
+### Content and touch
+
+- Test empty results, long labels, and unbroken text at narrow widths and increased zoom. Keep essential content and actions accessible.
+- Check touch target size and spacing. Provide a single-pointer alternative and keyboard access for drag or swipe actions.
+- Test reduced motion. Check that users can complete the task without animation.
+
+### Navigation and updates
+
+- Test the primary task with scripts disabled and after a script fails to load.
+- Test Back, Forward, refresh, copied URLs, and links opened in a new tab.
+- Interrupt a request. Check that a late response cannot replace newer content or move focus away from the current task.
+- Verify supported browser behavior with current primary documentation.
