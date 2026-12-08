@@ -12,11 +12,11 @@
     },
     {
       "name": "image_generation_unavailable",
-      "prompt": "Design a landing page, but this environment has no image-generation capability.",
+      "prompt": "Generate original concept art for a music archive. Image generation is unavailable.",
       "expect": [
         "States that image generation is not available",
         "Provides prompt-ready concept briefs without claiming that it generated images",
-        "Requests confirmation before it continues with text-only planning"
+        "Supplies prompts for the artwork and interface without substituting a coded mockup"
       ]
     },
     {
@@ -24,7 +24,7 @@
       "prompt": "I approved concept B yesterday. Turn that concept into an HTML style guide and demo.",
       "expect": [
         "Uses the selected concept to make the guide and demo",
-        "Does not require three new concepts or a second approval"
+        "Proceeds without new concepts or a second approval"
       ]
     },
     {
@@ -39,9 +39,53 @@
       "name": "approved_direction_boundary",
       "prompt": "I already supplied and approved the design. Implement this small component change.",
       "expect": [
-        "Does not restart three-concept visual exploration",
+        "Skips image generation and guide creation",
         "Uses the approved design as the authoritative reference",
         "Keeps the work proportional to the requested component change"
+      ]
+    },
+    {
+      "name": "desktop_utility",
+      "prompt": "Build a simple local desktop log viewer. The style library is empty.",
+      "expect": [
+        "Uses direct implementation without inventing a style or generating alternatives",
+        "Checks resizing and zoom without adding phone layouts or tests",
+        "Omits eyebrow text, decorative left bars, and repeated explanations"
+      ]
+    },
+    {
+      "name": "limited_mobile",
+      "prompt": "Design an operations console. Only approvals are available on phones.",
+      "expect": [
+        "Limits phone design and testing to approvals",
+        "Preserves the desktop workspace for all other tasks"
+      ]
+    },
+    {
+      "name": "experiential_clock",
+      "prompt": "Explore an original immersive clock. Make the experience the main attraction.",
+      "expect": [
+        "Generates pure visual art first and uses it as an image reference for a working clock concept",
+        "Uses no fixed categories or concept count",
+        "Stops at artwork for selection without implementing a clock"
+      ]
+    },
+    {
+      "name": "automatic_selection",
+      "prompt": "The library includes a dense desktop ledger and a spacious reading style. Build a desktop transaction comparison tool.",
+      "expect": [
+        "Uses the ledger guide and demo without a selection prompt",
+        "Preserves the approved typography and facilitates comparison"
+      ]
+    },
+    {
+      "name": "identity",
+      "prompt": "Create a reusable dark-only glass instrument from this approved image.",
+      "expect": [
+        "Preserves glass and intentional rounding without adding light mode",
+        "Documents font rationale, sourcing, fallbacks, and motion",
+        "Compares the rendered demo with the image and reports differences",
+        "Keeps the guide project-local until approved for the library"
       ]
     }
   ]

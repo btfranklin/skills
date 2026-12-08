@@ -1,0 +1,82 @@
+* { box-sizing:border-box }
+body { margin:0; font:var(--body); color:var(--ink); padding:var(--gap); min-height:100vh }
+:root { --gap:clamp(14px,1.55vw,30px); --pad:clamp(16px,2vw,36px); --speed:140ms; --width:108rem }
+main, .shell { max-width:var(--width); margin:auto }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3,.brand { font:var(--title); line-height:1.13 }
+h1 { font-size:2.6em }
+h3 { font-size:1.24em }
+a { color:inherit; text-underline-offset:.23em }
+button,input,select,textarea,.button { font:inherit; color:inherit; letter-spacing:inherit; padding:.46em .85em; min-width:0; border:1px solid transparent; border-radius:var(--radius); transition:box-shadow var(--speed),background-color var(--speed) }
+button,select,.button { cursor:pointer }
+@media (forced-colors:none) {
+ select {
+  appearance:none;
+  padding-inline-end:2.8em;
+  background:var(--chevron) right 1em center / .9em .55em no-repeat, var(--field);
+ }
+}
+button:disabled { cursor:default; opacity:.56 }
+.button { display:inline-block; text-decoration:none }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+.bar,.actions,nav,.examples { display:flex; align-items:center; flex-wrap:wrap; gap:var(--gap) }
+.bar { padding:.6em var(--pad) }
+.bar label { display:flex; align-items:center; gap:.6em }
+.push { margin-left:auto }
+nav button { padding:.28em .85em }
+input[type=search] { width:clamp(12em,24vw,25em) }
+::placeholder { color:inherit; opacity:.8 }
+.workspace { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(19em,1fr); gap:var(--seam); margin-top:var(--gap); align-items:start }
+.sheet { padding:var(--pad) }
+.list { padding: .6em 1em 1em; overflow:auto }
+table { border-collapse:separate; border-spacing:0; width:100%; font-variant-numeric:tabular-nums; white-space:nowrap }
+th,td { padding: .55em .7em; border-bottom:1px solid var(--line); text-align:left }
+th { font-weight:600; padding-block:.8em }
+td:nth-child(2) { white-space:normal; min-width:10em; overflow-wrap:anywhere }
+th:last-child,td:last-child { text-align:right }
+tbody tr { cursor:pointer }
+tr button { background:none; border:0; box-shadow:none; padding:0; text-align:left; overflow-wrap:anywhere }
+tbody tr:hover button { text-decoration:underline; text-underline-offset:.2em }
+form { display:grid; gap:1em }
+form label { display:grid; align-items:center; grid-template-columns:32% minmax(0,1fr); gap:.5em }
+form .stack { grid-template-columns:1fr }
+textarea { resize:vertical; line-height:1.4; min-height:6em }
+.actions { gap:.6em; justify-content:flex-end }
+output:empty,[hidden] { display:none }
+output { font-size:.9em }
+.guide { max-width:68em; display:grid; gap:var(--gap); line-height:1.5 }
+.guide section { display:grid; gap:1em }
+.guide .pair { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap) }
+.guide p { max-width:68ch }
+.guide code { font-size:.85em; overflow-wrap:anywhere }
+.swatch { display:inline-block; width:1.5em; height:1.5em; border-radius:30%; vertical-align:middle; border:1px solid var(--line); margin-right:.45em }
+[aria-invalid=true] { outline:2px solid var(--error) }
+.error { color:var(--error) }
+@media(max-width:64em) {
+ .workspace { grid-template-columns:1fr }
+ .bar { gap:.65em }
+ .guide .pair { grid-template-columns:1fr }
+ .push { margin-left:0 }
+}
+@media(max-width:42em) {
+ form label { grid-template-columns:1fr }
+ .bar label, input,select,textarea { max-width:100% }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+form h1 { font-size:1.55em; overflow-wrap:anywhere }
+footer { margin:1em auto 0; font-size:.8em; width:fit-content; padding:.3em .8em; border-radius:var(--radius) }
+@media(min-width:64.01em) {
+ .workspace form { align-self:stretch; align-content:space-between }
+}
+.guide .sheet { min-width:0 }
+.guide .examples { gap:1em }
+.guide .pair section { align-content:start }
+.guide input { width:100% }
+.guide summary { cursor:pointer }
+.guide .specimen { font-size:1.45em; font-variant-numeric:tabular-nums }
+@media(min-width:64.01em) and (max-width:74em) {
+  th,td { padding-inline:.38em }
+  .bar { gap:.65em }
+  .push { margin-left:auto }
+  nav { gap:.5em }
+}

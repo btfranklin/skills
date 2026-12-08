@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style guide · Meridian</title>
+<link rel="stylesheet" href="style-guide.css">
+<body class="studio">
+<main class="guide">
+<header class="bar"><h1>Meridian</h1><a class="button push" href="demo.html">Open Atlas demo</a></header>
+<section class="sheet">
+  <h2>Optical glass</h2>
+  <p>Layer flat sheets of optical glass. Keep the edges straight. Reserve amber light for the current selection and the primary action.</p>
+  <div class="examples"><span><i class="swatch" style="background:var(--glass)"></i>Glass <code>#07343ee8</code></span>
+<span><i class="swatch" style="background:var(--ink)"></i>Ink <code>#f3faf8</code></span>
+<span><i class="swatch" style="background:var(--accent)"></i>Amber <code>#ffcb80</code></span>
+<span><i class="swatch" style="background:var(--focus)"></i>Focus <code>#91f7ff</code></span></div>
+  <p>Set <code>--environment</code> on the body to a CSS image or gradient. The optional <code>studio</code> class supplies this background. Remove it for a solid field. Test the brightest area behind each label. Increase the opacity of the pane when needed.</p>
+  <button id="switch" aria-pressed="true">Studio lighting</button>
+</section>
+<div class="pair">
+  <section class="sheet">
+    <h2>Type and rhythm</h2>
+    <h3>Search index delay</h3>
+    <p class="specimen">Atlas 246 · 09:54</p>
+    <p>Avenir Next has open counters and a broad geometric shape. Use medium weight for titles and regular weight for data. Keep the wider tracking in navigation. Fall back to Avenir, Segoe UI, then sans-serif.</p>
+    <p>Use system fonts from the device. This kit distributes no font files. Check distribution rights before you embed fonts.</p>
+    <p>Body 15–22 px · Editor title 1.55 em · Guide title 2.6 em</p>
+    <p>Use 0.5 em within a field and 1 em between fields. Allow 14–30 px between regions. Use a 0.43 em corner radius.</p>
+  </section>
+  <section class="sheet">
+    <h2>Controls and feedback</h2>
+    <div class="examples">
+      <a class="button primary" href="demo.html">Open demo</a>
+      <button aria-pressed="false" id="toggle">Pinned</button>
+      <button disabled>Saving…</button>
+    </div>
+    <label>Issue title<input value="Search index delay"></label>
+    <label>Priority <select><option>High</option><option>Normal</option></select></label>
+    <label>Due date<input aria-invalid="true" aria-describedby="message" value="31 Feb"></label>
+    <p class="error" id="message">Enter a valid date.</p>
+    <details><summary>Keyboard and motion</summary><p>Use Tab to inspect focus. Use Space to toggle Pinned. Keep a visible focus ring. Remove the 140 ms transitions for reduced motion.</p></details>
+  </section>
+</div>
+<section class="sheet">
+  <h2>Use in a project</h2>
+  <p>Use the dark appearance for desktop work. The Atlas issue tracker adapts the approved music player design to dense data. Stack the editor below the list at 64 em or less. Check contrast and readability at browser zoom.</p>
+  <p>Keep <code>../layout.css</code> with <a href="style-guide.css">style-guide.css</a>. Load the style sheet from the style folder. Use <code>.bar</code> for a toolbar and <code>.sheet</code> for a work area. The sample editor uses <code>../demo.js</code>. The styles work without it.</p>
+</section>
+</main>
+<script>
+const pin = document.querySelector('#toggle')
+pin.onclick = () => {
+  const pressed = pin.classList.toggle('pressed')
+  pin.setAttribute('aria-pressed', pressed)
+}
+const light = document.querySelector('#switch')
+if (light) light.onclick = () => light.setAttribute('aria-pressed', document.body.classList.toggle('studio'))
+</script>
+</body></html>

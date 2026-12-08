@@ -46,7 +46,7 @@ Do not keep separate copies of the same domain state in HTML, JavaScript, and th
 
 ## Validation matrix
 
-Apply the checks that match the task. For a review, use the project requirements to determine which workflows must work without JavaScript.
+Apply checks only to target devices and workflows. Check desktop resizing and zoom independently of mobile support. Test mobile layouts and keyboards only for confirmed mobile workflows. Test touch only on target devices that support it. For a review, use the project requirements to determine which workflows must work without JavaScript.
 
 ### Keyboard and assistive technology
 
@@ -60,7 +60,7 @@ Apply the checks that match the task. For a review, use the project requirements
 ### Forms and recovery
 
 - Associate each field with a label. Check that a click on a checkbox or radio label selects the control.
-- Check field names, input types, mobile keyboard layouts, and autocomplete values. Permit paste.
+- Check field names, input types, applicable keyboard layouts, and autocomplete values. Permit paste.
 - Submit invalid data. Preserve valid entries. Associate each error with its field. Direct focus to the error summary or the first invalid field when necessary.
 - Test repeated submission, timeouts, and server errors. Check that users can identify a pending request and retry a failed request safely.
 - Check for data loss when users leave an unsaved form. Provide confirmation or an undo action for destructive changes.

@@ -1,0 +1,32 @@
+@import "../layout.css";
+:root {
+ --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%23303222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --field:linear-gradient(155deg,#d1d4bf,#e6e7d8);
+ --clay:#dedfcf; --ink:#303222; --accent:#913609; --focus:#165959; --error:#872525;
+ --line:#adb09d; --radius:1.35em; --seam:4px;
+ --body:400 clamp(16px,1.32vw,24px)/1.32 "Gill Sans","Trebuchet MS",sans-serif;
+ --title:600 1.75em Baskerville,Palatino,Georgia,serif;
+ --raised:inset 2px 3px 4px #ffffffe8,inset -3px -4px 6px #787d6359,4px 6px 9px #50563e61,-4px -4px 9px #ffffffe0;
+ --inset:inset .2em .28em .52em #64694e63,inset -.16em -.22em .44em #ffffffe6,0 .09em .16em #ffffffed,0 -.06em .18em #74795d42;
+ --mold:inset 2px 3px 5px #ffffffe6,inset -3px -4px 9px #696f5633,0 -3px 12px #686c5224;
+}
+body { background:radial-gradient(ellipse at 5% 0%,#faf7ef,transparent 52%),linear-gradient(117deg,#e7e8da,var(--clay) 70%,#cbcfba); letter-spacing:.016em }
+.brand { font-size:2.4em }
+.bar,.sheet { border-radius:var(--radius); box-shadow:var(--mold); background:linear-gradient(120deg,#ffffff21,#a7ad8c0d) }
+header.bar { box-shadow:none; background:none; margin-bottom:.42em }
+.workspace { margin-top:.25em }
+button,.button { background:linear-gradient(155deg,#f5f4e9,#d7dac6 80%); box-shadow:var(--raised); border-color:transparent }
+nav button:not([aria-pressed=true]) { box-shadow:none; background:transparent }
+button:hover:enabled,.button:hover { color:var(--accent) }
+input,textarea,button:active:enabled,.pressed {
+ background:var(--field)
+}
+select,input,textarea,button:active:enabled,.pressed {
+ box-shadow:var(--inset)
+}
+select,input,textarea { border:0; padding-block:calc(.46em + 1px) }
+textarea { border-radius:1em }
+td { box-shadow:0 1px #ffffffb5 }
+tr[aria-selected=true] { border-radius:var(--radius); color:var(--accent); background:transparent; box-shadow:inset 4px 6px 10px #555b4166,inset -3px -3px 6px #fff,0 1px 1px white }
+tr[aria-selected=true] td { box-shadow:none; border-color:transparent }
+tr:has(+ tr[aria-selected=true]) td { border-color:transparent; box-shadow:none }

@@ -1,0 +1,48 @@
+@import "../layout.css";
+:root {
+ --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%23f3faf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --field:linear-gradient(155deg,#b1eeff29,#05323d44);
+ color-scheme:dark; --ink:#f3faf8; --glass:#07343ee8; --accent:#ffcb80; --focus:#91f7ff;
+ --error:#ffd4cb; --line:#b3edef45; --radius:.43em; --seam:.65em;
+ --body:400 clamp(15px,1.18vw,22px)/1.4 "Avenir Next",Avenir,"Segoe UI",sans-serif;
+ --title:500 1.42em "Avenir Next",Avenir,"Segoe UI",sans-serif;
+ --edge:linear-gradient(112deg,#e4ffff,#6cdfea 9%,#aacdd14d 32%,#daffff 59%,#73a8ad77 76%,#ffdfaf);
+ --light:inset 0 2px 3px #daffff57,inset 0 -1px 3px #66ecff4d,0 6px 16px #00151e66;
+ --glow:inset 0 0 12px #ffb44988,0 0 8px #ffb44a80;
+}
+body { background-color:#052932; background-image:var(--environment,none); background-size:cover; letter-spacing:.035em }
+.studio {
+ --environment:linear-gradient(159deg,transparent 0 56%,#001d25d9 56.1%,transparent 75%),linear-gradient(20deg,transparent 19%,#76ece044 19.2%,transparent 41%),radial-gradient(ellipse at 15% 101%,#58aaab,transparent 32%),linear-gradient(24deg,#62b7ba77,transparent 21% 70%,#fec48866),radial-gradient(ellipse at 100% 48%,#ffba68,transparent 43%),linear-gradient(127deg,#f4f6d4,#287a7c 14%,#00313c 52%,#075462 79%,#eda25d)
+}
+.bar,.sheet {
+ border:1.5px solid transparent; border-radius:var(--radius);
+ background:linear-gradient(117deg,#07313acd,#08424aa3 68%,#13303abc) padding-box;
+ box-shadow:var(--light); backdrop-filter:blur(9px);
+ border-color:#aadfe890; border-top-color:#e1ffff; border-bottom-color:#71cddd; position:relative
+}
+.bar::after,.sheet::after {
+ content:""; position:absolute; inset:auto 0 -2px; height:3px; pointer-events:none;
+ background:radial-gradient(ellipse 8% 100% at 18%,#fffde6,#65faff 26%,transparent 95%),radial-gradient(ellipse 6% 100% at 88%,white,#ffb258 26%,transparent 95%);
+ filter:drop-shadow(0 1px 4px #59faff)
+}
+.bar::before,.sheet::before {
+ content:""; position:absolute; inset:-1px 2% auto; height:2px; background:var(--edge); pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,transparent 24%,#000 38%,transparent 60%,#000 97%,transparent)
+}
+header.bar { background:var(--glass); margin-bottom:1em; letter-spacing:.085em }
+.brand { font-size:1.3em }
+button,input,select,textarea,.button { border-color:#b3e9ef69; box-shadow:inset 0 1px 2px #ddffff47 }
+button,input,.button { background:var(--field) }
+textarea { background:#00283280 }
+option { background:#09303a }
+nav button { border:0; border-radius:0; background:none; box-shadow:none }
+nav [aria-pressed=true] { box-shadow:0 2px var(--accent),0 5px 6px -4px #ffa135 }
+button:enabled:hover,.button:hover { color:var(--accent); border-color:var(--accent) }
+.primary,.pressed,button:active:enabled,tr[aria-selected=true] {
+ background:linear-gradient(#693916cc,#503118cc); box-shadow:var(--glow); outline:1px solid var(--accent); outline-offset:-1px; border-radius:var(--radius)
+}
+.primary:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+th { font-weight:500; letter-spacing:.06em }
+td { padding-block:.6em }
+tr[aria-selected=true] td { border-color:transparent }
+footer { background:var(--glass) }

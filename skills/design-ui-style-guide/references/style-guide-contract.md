@@ -1,8 +1,8 @@
 # Style Guide Contract
 
-Use this reference only after concept approval. Use the approved image, user-supplied content, brand assets, and repository limits as authoritative references. Produce maintainable HTML and CSS. Do not recreate the interface as a screenshot.
+Use this reference for a settled direction. Use available approved artwork, user-supplied content, brand assets, and repository limits as authoritative references. Produce maintainable HTML and CSS. Do not recreate the interface as a screenshot.
 
-Read [visual-quality-and-ai-tells.md](visual-quality-and-ai-tells.md) if you did not load it during concept review. Use the applicable checks during extraction and final review.
+Read [principles.md](principles.md) if you did not load it during concept review. Use the applicable checks during extraction and final review.
 
 ## Output
 
@@ -11,7 +11,7 @@ Create `ui-style-guide/` in the current project or workspace with:
 - `style-guide.html`: documented visual system and component examples
 - `style-guide.css`: shared tokens, base styles, components, states, and responsive rules
 - `demo.html`: one representative screen using the shared CSS
-- `assets/selected-concept.*`: the approved image when project-bound
+- `assets/selected-concept.*`: the approved image when available and permitted
 
 Use plain HTML and CSS by default. Add a small script only when the demo needs an interaction that native HTML cannot express.
 
@@ -21,7 +21,7 @@ Document:
 
 - Visual definition: composition, surface treatment, typography, and visual tone
 - Color: backgrounds, surfaces, text, borders, accents, semantic colors, and contrast notes
-- Typography: families and fallbacks, scale, weights, line heights, tracking, labels, numeric treatment, and control text
+- Typography: selection rationale, font sources, distribution rights, families and fallbacks, scale, weights, line heights, tracking, labels, numeric treatment, and control text
 - Spacing and layout: page grid, gutters, section spacing, container widths, panel density, and breakpoints that respond to content
 - Surfaces and geometry: cards, panels, bands, rails, lists, tables, borders, radii, shadows, texture, and surface effects
 - Navigation and controls: global and local navigation, buttons, links, inputs, selects, toggles, disclosure, search, and filters
@@ -30,13 +30,13 @@ Document:
 - Motion and interaction: purpose, hover, focus, pressed, selected, expanded, disabled, and reduced-motion behavior
 - Accessibility adaptations: contrast, target sizes, focus visibility, semantic elements, keyboard behavior, and readable fallbacks
 
-Use the smallest consistent rule to resolve an unclear detail in the approved concept. If an important area is unreadable or cropped, generate a detailed concept in the same visual system. Do not invent the area without this detail.
+Use the smallest consistent rule to resolve an unclear detail in the approved concept. Request a detail study only when a significant visual question remains.
 
 ## HTML
 
 `style-guide.html` must include:
 
-- A concise title and source-concept reference
+- A concise title, intended experience, defining features, device scope, supported appearances, and available references
 - Token samples for color, typography, spacing, and surfaces
 - A component gallery covering the approved concept's component families
 - Interactive and feedback state examples
@@ -71,7 +71,7 @@ Keep the CSS readable and cohesive. Use inline styles only for genuine one-off d
 - Preserve the container model. Do not replace open layouts, lists, tables, rails, bands, canvases, or full-bleed regions with generic cards.
 - Keep repeated elements consistent through shared tokens and classes. Express required differences as variants.
 - Do not add decorative labels, badges, pills, glows, overlays, or explanatory copy absent from the concept or brief.
-- Replace impossible, fragile, inaccessible, or raster-only effects with effects that HTML and CSS can implement. Report important changes.
+- Investigate difficult effects before simplifying them. Use suitable rendering technology. Report important changes.
 - Do not shift color temperature, surface tone, media treatment, or icon style merely because another default feels familiar.
 
 ## Verification
@@ -81,9 +81,9 @@ Before handoff:
 1. Parse or otherwise validate the HTML and CSS with available project tooling.
 2. Confirm that both HTML files load `style-guide.css` and share tokens and components.
 3. Open the guide and demo in a browser or the project's normal development environment.
-4. Check the representative screen at desktop and narrow/mobile widths for fit, overflow, hierarchy, and interaction clarity.
+4. Check the representative screen at supported window sizes and zoom levels for fit, overflow, hierarchy, and interaction clarity.
 5. Verify keyboard navigation, visible focus, accessible names, contrast, control states, and reduced-motion behavior where applicable.
-6. Compare the rendered demo directly with the approved concept. Inspect at least composition, typography, palette, spacing, component geometry, and imagery/icon treatment.
+6. Compare the rendered demo directly with the approved artwork or design brief. Inspect at least composition, typography, palette, spacing, component geometry, and imagery/icon treatment.
 7. Review the interface for undesired patterns and unclear copy. Remove unsupported filler, repeated layout formulas, decorative metadata, and interface elements without a function.
 8. Record intentional deviations and why they improve feasibility or accessibility.
 
