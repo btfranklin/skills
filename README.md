@@ -28,7 +28,6 @@ skill trigger, scope, exclusions, and output.
 | [`django-6-upgrade-guide`](skills/django-6-upgrade-guide/SKILL.md) |
 | [`django-pytest-performance-suite`](skills/django-pytest-performance-suite/SKILL.md) |
 | [`godot-implementation-and-review`](skills/godot-implementation-and-review/SKILL.md) |
-| [`integrate-daisyui-into-django`](skills/integrate-daisyui-into-django/SKILL.md) |
 | [`llms-txt-authoring`](skills/llms-txt-authoring/SKILL.md) |
 | [`make-repo-agent-legible`](skills/make-repo-agent-legible/SKILL.md) |
 | [`openai-django-webhooks`](skills/openai-django-webhooks/SKILL.md) |

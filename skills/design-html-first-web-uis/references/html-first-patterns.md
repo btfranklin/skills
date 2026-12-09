@@ -48,6 +48,11 @@ Do not keep separate copies of the same domain state in HTML, JavaScript, and th
 
 Apply checks only to target devices and workflows. Check desktop resizing and zoom independently of mobile support. Test mobile layouts and keyboards only for confirmed mobile workflows. Test touch only on target devices that support it. For a review, use the project requirements to determine which workflows must work without JavaScript.
 
+### CSS changes
+
+- Check the affected components and other users of changed shared rules. Test relevant window sizes, themes, and states such as focus, disabled controls, and validation errors.
+- If the project compiles CSS, run its existing build. Verify the rendered result with the generated styles.
+
 ### Keyboard and assistive technology
 
 - Complete the task with the keyboard. Use the built-in keyboard behavior of native controls.

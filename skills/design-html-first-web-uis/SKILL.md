@@ -1,7 +1,7 @@
 ---
 name: design-html-first-web-uis
 description: >-
-  Build or review web interfaces for accessibility, keyboard and touch use, form behavior, and responsive layout. Use native HTML, progressive enhancement, and server-rendered updates for workflows that must work without JavaScript.
+  Build or review web interfaces for accessibility, keyboard and touch use, form behavior, responsive layout, and CSS maintenance. Use native HTML, progressive enhancement, and server-rendered updates for workflows that must work without JavaScript.
 ---
 
 # Design HTML-First Web UIs
@@ -23,6 +23,15 @@ description: >-
 - Use server-rendered pages or fragments for authoritative application state. Keep each user workflow usable without the enhancement layer. A full-page route can provide the fallback for a partial-update endpoint.
 - Preserve normal HTTP behavior: validation errors, redirects, CSRF protection, idempotency expectations, and back/forward navigation.
 - Use animations and view transitions only for presentation. Respect reduced-motion preferences. Do not require motion to complete a task.
+
+## Maintain CSS
+
+- Prefer native CSS for new work. Add a framework or build step only for a concrete project need. Preserve the existing framework and build process unless the task requires a change.
+- Define shared design tokens with CSS custom properties or the existing theme system. Reuse tokens for recurring values such as color, spacing, and type size.
+- Prefer class names that describe the component or its role. Keep component rules with the component. Keep shared rules in one place.
+- Reuse existing rules before adding declarations. Avoid duplicate styles and unnecessary overrides. Edit source styles instead of generated output.
+- When you change or remove a component, remove its obsolete styles in the same change. Check shared selectors and tokens for other uses first. Include conditional templates, script-generated classes, and public component contracts.
+- During a review, report unused styles and the evidence for removal. Coverage from one screen or state cannot prove that a rule is unused.
 
 ## Verify Current Information
 
