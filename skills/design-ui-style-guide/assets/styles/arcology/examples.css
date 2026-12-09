@@ -1,0 +1,49 @@
+@import "style-guide.css";
+header h1 { font-size:1.65em }
+header a { color:var(--accent); font-weight:600 }
+.player .garden { left:33%; overflow:visible }
+.player .shell { display:flex; flex-direction:column }
+.player footer { margin-top:auto }
+.player .workspace { grid-template-columns:1fr 1.45fr; gap:8%; width:100%; padding-bottom:5em; margin-bottom:0 }
+.player .inspector { margin:4em 0 0; padding:2em; align-content:start }
+.player .list { min-height:0; margin-top:2em; padding:2em; box-shadow:-1em 1.5em 2em #0007 }
+.player .pool { height:34%; width:150%; left:-50% }
+.player .fan { width:76%; left:3% }
+.player .fan:nth-child(even) { left:auto; right:76% }
+.player h2 { font-size:2.15em; margin:0; letter-spacing:-.035em }
+.player p { margin:0 }
+.record {
+ width:min(100%,31vh); aspect-ratio:1; margin:auto; border-radius:50%;
+ background:radial-gradient(circle,#dedccc 1%,#152b28 1.5% 3%,transparent 3% 24%,#17221d 24.5% 26%,transparent 26%),
+ repeating-radial-gradient(circle,transparent 0 2px,#fffc 2.4px,transparent 2.8px 4px),
+ conic-gradient(from 35deg,#0f241d,#739078,#19372a,#10221e,#648977,#0f241d);
+ box-shadow:.4em .65em .9em #191b1959,0 0 0 1px #142e24
+}
+.tracks { display:grid; margin:1.4em 0 }
+.tracks button { display:flex; gap:1.25em; text-align:left; padding:.82em; border-radius:0; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums }
+.tracks button[aria-current=true],.week button[aria-pressed=true] { background:var(--accent); color:white }
+.tracks span:last-child { margin-left:auto }
+.transport { display:flex; justify-content:center; align-items:center; gap:1em }
+.position { display:flex; gap:1em; align-items:center; font-variant-numeric:tabular-nums }
+input[type=range] { width:100%; accent-color:var(--accent); padding:0; border:none }
+.planner .workspace { grid-template-columns:2.3fr 1fr; gap:6% }
+.planner .garden { left:61% }
+.planner .list { padding-top:2.2em }
+.week { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:1.5em; gap:1px; background:#20251b40 }
+.day { background:var(--face),var(--stone); padding:.48em; display:grid; gap:.45em; grid-template-rows:auto repeat(6,3.45em) }
+.day h3 { padding:.3em; font-size:1em; text-align:center }
+.day button { text-align:left; padding:.38em; background:#edece46b; font-size:.83em; overflow:hidden; overflow-wrap:anywhere; font-weight:500; line-height:1.18 }
+.day button:disabled { opacity:1 }
+.day button.empty { background:#6a6c5b0d; color:#41483f }
+.day time { display:block; font-size:.85em; font-variant-numeric:tabular-nums }
+.planner form label { grid-template-columns:1fr }
+@media(max-width:74em) {
+ .player .workspace,.planner .workspace { grid-template-columns:1fr }
+ .player .garden { inset:0 0 0 1% }
+ .player .pool { width:102%; left:-2% }
+ .player .inspector { margin:2em 0 0 14%; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center }
+ .player .list { margin:4em 8% 0 0 }
+ .planner .garden { left:0 }
+ .planner .workspace { gap:0 }
+ .week { min-width:34em }
+}

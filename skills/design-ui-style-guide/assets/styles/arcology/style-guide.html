@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcology · Style guide</title>
+<link rel="stylesheet" href="style-guide.css">
+<body>
+<div class="shell">
+<header class="bar"><h1>Arcology</h1><a class="primary button" data-preview href="demo.html">Issue tracker</a><a data-preview href="player.html">Music player</a><a data-preview href="planner.html">Weekly planner</a></header>
+<main class="workspace">
+<section class="sheet list">
+  <h2>Concrete and daylight</h2>
+  <p>Use the depth of the folded fin study between work areas. Keep text and controls on flat, quiet surfaces. Use the midtone appearance for desktop tools with dense tables and editors.</p>
+  <div class="examples">
+    <span><i class="swatch" style="background:var(--stone)"></i>Concrete #c6c4bc</span>
+    <span><i class="swatch" style="background:var(--ink)"></i>Ink #181c19</span>
+    <span><i class="swatch" style="background:var(--accent)"></i>Jade #093e2b</span>
+  </div>
+  <h2>Type and spacing</h2>
+  <p>Avenir Next has open forms and clear numerals. Use medium weight for data and semibold for headings. Use the installed family with Segoe UI and generic sans-serif fallbacks. No font files ship with the style.</p>
+  <h3>Search index delay</h3>
+  <table aria-label="Sample rows"><thead><tr><th>ID</th><th>Issue</th><th>Updated</th></tr></thead>
+  <tbody><tr><td>247</td><td>Calendar offset</td><td>10:15</td></tr>
+  <tr aria-selected="true"><td>246</td><td>Search index delay</td><td>09:54</td></tr></tbody></table>
+  <p>Set data at 15–23 px and editor titles at 1.55 em. Allow 0.35 em above and below each cell and 0.82 em between fields. Keep the slab edges square.</p>
+  <details><summary>Implementation and accessibility</summary>
+    <p>Copy the Arcology folder with the adjacent layout.css file. Load style-guide.css and garden.js. Use the demo structure and keep demo.js only for sample interactions.</p>
+    <p>Set --stone and --accent separately. Keep the text legible on both surfaces. At 74 em or less, move the editor below the table. Test keyboard focus and zoom. Reduced motion stops the reflections.</p>
+    <button disabled>Saving…</button>
+    <p class="error">Enter a valid date.</p>
+  </details>
+</section>
+<section class="sheet inspector">
+  <h2>Environment</h2>
+  <label>Palette<select id="palette"><option disabled value="">Custom</option></select></label>
+  <label>Fins<input type="color" id="fins" value="#789438"></label>
+  <label>Liquid<input type="color" id="water" value="#216454"></label>
+  <p>Change either color independently. The liquid sets the reflected light. The controls retain their own accent.</p>
+  <code id="tokens"></code>
+  <label><input id="still" type="checkbox"> Pause reflections</label>
+</section>
+</main>
+</div>
+<script src="garden.js"></script>
+</body></html>

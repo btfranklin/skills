@@ -8,7 +8,11 @@ Choose [Porcelain](../assets/styles/porcelain/style-guide.html) for tactile desk
 
 Choose [Meridian](../assets/styles/meridian/style-guide.html) for immersive desktop tools and monitoring or control surfaces. Use dark optical glass, straight polished edges, translucent layers, and selective amber illumination. Use an application-specific background. Keep dense text on sufficiently dark panes. See the [Atlas demo](../assets/styles/meridian/demo.html).
 
-Both styles support compact tables and more spacious controls. Copy the selected folder and the adjacent `layout.css` file together. Include `demo.js` beside the layout file only for the interactive sample.
+## Arcology
+
+Choose [Arcology](../assets/styles/arcology/style-guide.html) for dense desktop workspaces with a midtone appearance. Keep the data flat and orderly. Use offset concrete planes, folded fins, and reflected light between work areas. Choose fin and liquid colors independently. Keep controls legible across palettes. See the [issue tracker](../assets/styles/arcology/demo.html).
+
+All three styles support compact tables and more spacious controls. Copy the selected folder and the adjacent `layout.css` file together. Include `demo.js` beside the layout file only for the interactive sample.
 
 ## Select a style
 

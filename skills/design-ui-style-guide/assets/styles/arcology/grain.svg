@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">
+  <filter id="stone" color-interpolation-filters="sRGB">
+    <feTurbulence baseFrequency=".41" numOctaves="4" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncA type="linear" slope=".21"/>
+    </feComponentTransfer>
+  </filter>
+  <path fill="#bbb" filter="url(#stone)" d="M0 0h220v220H0z"/>
+</svg>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal Memory · Arcology music player</title>
+<link rel="stylesheet" href="examples.css">
+<body data-palette="Lagoon" class="player">
+<div class="shell">
+<header class="bar"><h1>Listening room</h1><a class="push" data-preview href="style-guide.html">Style guide</a></header>
+<main class="workspace">
+<section class="sheet inspector" aria-label="Current track">
+  <div class="record" aria-hidden="true"></div>
+  <div><h2 id="track">Meridian</h2><p>Mira Vale</p></div>
+</section>
+<section class="sheet list">
+  <h2>Tidal Memory</h2>
+  <div class="tracks"></div>
+  <div class="position"><span id="elapsed">0:00</span><input aria-label="Seek in seconds" type="range" min="0" max="60" value="0"><span>1:00</span></div>
+  <div class="transport"><button id="previous">Previous</button><button id="play" class="primary">Play</button><button id="next">Next</button></div>
+</section>
+</main>
+<footer><label><input id="still" type="checkbox"> Pause reflections</label> · Synthesized audio samples</footer>
+</div>
+<script src="garden.js"></script>
+<script src="player.js"></script>
+</body></html>

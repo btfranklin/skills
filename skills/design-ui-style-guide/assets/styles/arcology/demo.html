@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample issue tracker · Arcology</title>
+<link rel="stylesheet" href="style-guide.css">
+<body>
+<div class="shell">
+<header class="bar">
+
+  <nav aria-label="Issue views">
+    <button value="">Issues</button><button value="M. Ortiz">My issues</button><button value="Unassigned">Unassigned</button>
+  </nav>
+  <input type="search" id="search" aria-label="Search issues" placeholder="Search issues">
+</header>
+<main class="workspace">
+  <section class="sheet list" aria-label="Issues">
+<div class="bar">
+  <label>Status<select id="status"><option value="">All</option><option value="Open">Open</option><option value="In progress">In progress</option><option value="In review">In review</option><option value="Closed">Closed</option></select></label>
+  <label>Assignee<select id="owner"><option value="">All</option><option value="Unassigned">Unassigned</option><option value="N. Shah">N. Shah</option><option value="M. Ortiz">M. Ortiz</option><option value="L. Chen">L. Chen</option><option value="E. Park">E. Park</option></select></label>
+  <label>Sort<select id="sort"><option>Updated</option><option value="title">Title</option><option value="owner">Assignee</option></select></label>
+  <button class="push" id="new">+ New issue</button>
+</div>
+    <table aria-label="Sample issues">
+      <thead><tr><th>ID</th><th>Issue</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty" hidden>No matching issues</p>
+    <noscript>Enable JavaScript to edit the sample issues.</noscript>
+  </section>
+  <form class="sheet">
+    <h1 tabindex="-1">Search index delay</h1>
+    <label id="title" hidden>Title<input name="summary" required pattern=".*\S.*" maxlength="100"></label>
+    <label>Status<select name="status"><option value="Open">Open</option><option value="In progress">In progress</option><option value="In review">In review</option><option value="Closed">Closed</option></select></label>
+    <label>Assignee<select name="owner"><option value="Unassigned">Unassigned</option><option value="N. Shah">N. Shah</option><option value="M. Ortiz">M. Ortiz</option><option value="L. Chen">L. Chen</option><option value="E. Park">E. Park</option></select></label>
+    <label>Priority<select name="priority"><option value="Low">Low</option><option value="Normal">Normal</option><option value="High">High</option></select></label>
+    <label>Due date<input type="date" name="due"></label>
+    <label class="stack">Description<textarea rows="3" name="description"></textarea></label>
+    <div class="actions"><output aria-label="Save status"></output><button id="save" class="primary">Save changes</button></div>
+  </form>
+</main>
+<footer><label><input id="still" type="checkbox"> Pause reflections</label> · Sample data · Edits reset on reload · <a data-preview href="style-guide.html">Style guide</a></footer>
+</div>
+<script src="../demo.js"></script>
+<script src="garden.js"></script>
+</body></html>

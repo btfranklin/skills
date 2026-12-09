@@ -1,0 +1,88 @@
+@import "../layout.css";
+:root {
+ --ink:#181c19; --accent:#093e2b; --focus:#095c83; --error:#751311;
+ --line:#32332377; --stone:#c6c4bc; --fins:#789438; --water:#216454;
+ --radius:.22em; --seam:8vw;
+ --body:500 clamp(15px,1.3vw,23px)/1.35 "Avenir Next","Segoe UI",sans-serif;
+ --title:600 1.62em "Avenir Next","Segoe UI",sans-serif;
+ --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%23181c19' stroke-width='2'/%3E%3C/svg%3E");
+ --field:linear-gradient(transparent,transparent);
+ --face:url(grain.svg),linear-gradient(120deg,#30261914,transparent 50%,#fff1d62b);
+}
+body { padding:0; background:#19221c }
+.shell { isolation:isolate; position:relative; overflow:hidden; min-height:100vh; background:#101813 }
+header.bar,.sheet,footer { position:relative; background:var(--face),var(--stone) }
+header.bar { z-index:2; padding:1.05em var(--pad); gap:3em; filter:drop-shadow(0 .28em .18em #17140f55) drop-shadow(0 .7em .62em #14110cb3); border-bottom:1px solid #fff8 }
+header.bar::after {
+ content:""; position:absolute; inset:100% 0 auto; height:2.65em; pointer-events:none;
+ background:url(grain.svg),radial-gradient(ellipse 17% 45% at 14% 71%,color-mix(in srgb,var(--water),white 38%),transparent),linear-gradient(94deg,#2d3029,transparent 44%,#fff2cf40 76%,transparent),linear-gradient(#746f62,#4a483f 78%,#34332e);
+ clip-path:polygon(0 0,100% 0,67% 46%,59% 100%,0 100%)
+}
+header.bar::before { content:""; position:absolute; inset:0 0 0 75%; background:repeating-linear-gradient(134deg,transparent 0 18px,#fff4d5aa 21px 28px,transparent 30px 39px); mask-image:linear-gradient(90deg,transparent,black); filter:blur(4px); pointer-events:none }
+button,input,textarea,.button { background:transparent }
+button,.button { font-weight:600; color:var(--accent) }
+button:hover:enabled,.button:hover { text-decoration:underline; text-underline-offset:.2em }
+nav button { color:var(--ink); font-weight:500 }
+nav [aria-pressed=true] { color:var(--accent); font-weight:600; box-shadow:0 3px var(--accent); border-radius:0 }
+input[type=search] { border-left:1px solid var(--line); border-radius:0; padding-left:1.6em }
+.workspace { margin:2.58em auto 0; grid-template-columns:minmax(0,1.82fr) minmax(20em,1fr); align-items:start }
+.list { min-height:max(36em,calc(100vh - 7.4em)); padding:1.35em var(--pad); box-shadow:1em 0 1.8em #0008 }
+.list .bar { padding:.6em 0 1em; gap:.6em; font-size:.93em }
+.bar label { gap:0 }
+.bar select { padding-left:.4em }
+th,td { border:0; padding:.35em .72em }
+th { border-bottom:1px solid var(--line); padding-bottom:.6em }
+td button { font-weight:500; color:inherit }
+tr[aria-selected=true],.primary { background:var(--accent); color:#fffbee }
+.primary { padding:.58em 1.4em }
+.workspace form,.workspace .inspector {
+ align-self:start; margin:1.4em 0 8em; padding:var(--pad);
+ border-top:2px solid #fff9; gap:.82em; box-shadow:-1em 2em 1.8em #0006
+}
+.inspector { display:grid }
+.inspector::before,.inspector::after,form::before,form::after {
+ content:""; position:absolute; pointer-events:none; background:url(grain.svg),linear-gradient(105deg,#979286,#736f66)
+}
+.inspector::before,form::before { inset:-2px 100% -1.4em auto; width:1.45em; clip-path:polygon(100% 0,100% 100%,0 100%,0 1.4em) }
+.inspector::after,form::after {
+ top:100%; left:-1.45em; right:0; height:5.4em; clip-path:polygon(1.45em 0,100% 0,100% 100%,0 1.4em);
+ background:url(grain.svg),radial-gradient(ellipse at 52% 52%,color-mix(in srgb,var(--water),#fff 24%),transparent 32%),linear-gradient(14deg,#32312b,#928e86)
+}
+form h1,.inspector h2 { padding-bottom:.45em; border-bottom:1px solid var(--line) }
+.sheet :is(input,select,textarea) { border-radius:0; border-bottom:1px solid var(--line); padding-block:.32em }
+.bar select { border-bottom:0 }
+textarea { min-height:4em }
+.actions { justify-content:start }
+footer { font-size:.75em; margin:0; padding:.8em 2em; width:100%; border-radius:0 }
+.garden { position:absolute; z-index:-1; inset:0 0 0 55%; overflow:hidden; background:linear-gradient(160deg,#070f0c 60%,var(--water)) }
+.fan {
+ position:absolute; inset:0 0 0 8%; height:42%;
+ clip-path:polygon(0 100%,0 0,100% 0,100% 16%);
+ background:linear-gradient(120deg,#0005,transparent 28%,#fff1bb33 42%,#0007),
+ repeating-conic-gradient(from 0deg at 0 100%,color-mix(in srgb,var(--fins),#fff 70%) 0deg,var(--fins) .55deg,color-mix(in srgb,var(--fins),black 74%) 6.5deg,var(--fins) 8deg);
+}
+.fan:nth-child(even) { left:auto; right:75%; width:92%; transform:scaleX(-1); filter:brightness(.86) }
+.fan:nth-child(2) { top:16%; height:39%; clip-path:polygon(0 100%,0 58%,35% 0,100% 0,100% 16%) }
+.fan:nth-child(3) { top:37%; height:42%; clip-path:polygon(0 100%,0 46%,22% 0,100% 0,100% 14%) }
+.fan:nth-child(4) { top:71%; height:24%; clip-path:polygon(0 100%,0 38%,35% 0,100% 0,100% 80%); filter:brightness(.55) }
+.pool { position:absolute; bottom:0; width:100%; height:21%; background:linear-gradient(#000b,transparent),var(--water); overflow:hidden; mask-image:linear-gradient(transparent,#000 24%) }
+.pool canvas { width:112%; height:100%; filter:blur(1.35px); mix-blend-mode:screen; animation:drift 12s ease-in-out infinite alternate }
+@keyframes drift { to { transform:translateX(-6%) scaleY(1.12) } }
+@media(prefers-reduced-motion:reduce) { .pool canvas { animation:none } }
+@media(max-width:74em) {
+ .workspace { grid-template-columns:1fr; gap:0 }
+ .list { min-height:0 }
+ .workspace form,.workspace .inspector { margin:3em 0 6em 12% }
+ .garden { inset:35% 0 0 }
+ header.bar { gap:1em }
+}
+.list h2,.list p,.list details,.list .examples { margin-block:1em }
+.list p,.inspector p { max-width:65ch; line-height:1.45 }
+.inspector label { display:flex; align-items:center; gap:1em }
+.inspector select,.inspector input[type=color] { margin-left:auto; width:58% }
+.inspector input[type=color] { padding:0; height:2.2em; cursor:pointer }
+code { white-space:pre-line }
+.error { color:var(--error) }
+summary { cursor:pointer }
+button:disabled { opacity:.6 }
+.shell:has(#still:checked) canvas { animation-play-state:paused }

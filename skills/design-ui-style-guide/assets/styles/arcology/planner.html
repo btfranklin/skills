@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly planner · Arcology</title>
+<link rel="stylesheet" href="examples.css">
+<body data-palette="Caldera" class="planner">
+<div class="shell">
+<header class="bar"><h1>Weekly planner</h1><a class="push" data-preview href="style-guide.html">Style guide</a></header>
+<main class="workspace">
+<section class="sheet list">
+  <h2>7–11 December 2026</h2>
+  <div class="week"></div>
+</section>
+<form class="sheet">
+  <h1 id="slot" tabindex="-1">Tuesday</h1>
+  <label>Activity<input name="activity" required maxlength="24" pattern=".*\S.*"></label>
+  <label>Location<input name="place" maxlength="42"></label>
+  <label>Notes<textarea name="notes" rows="3"></textarea></label>
+  <div class="actions"><button class="primary">Save</button><button id="remove" type="button">Clear</button><output aria-label="Save status"></output></div>
+</form>
+</main>
+<footer><label><input id="still" type="checkbox"> Pause reflections</label> · Sample week · Edits reset on reload</footer>
+</div>
+<script src="garden.js"></script>
+<script src="planner.js"></script>
+</body></html>
