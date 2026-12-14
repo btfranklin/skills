@@ -62,8 +62,8 @@ copying its content into the README or another skill file.
 
 ## Writing standard
 
-Use ASD-STE100 Simplified Technical English for all technical prose. Follow the
-rules in [`AGENTS.md`](AGENTS.md). Review the language during normal editing and
+When writing skill instructions, follow the writing guidance in
+[`AGENTS.md`](AGENTS.md). Review the language during normal editing and
 review. The repository validator does not enforce this writing standard.
 
 Before you publish a change, run:
