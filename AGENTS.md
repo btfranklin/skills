@@ -2,27 +2,10 @@
 
 ## Writing Standard
 
-Use ASD-STE100 Simplified Technical English for all technical prose in this repository.
+When writing skill instructions, use plain, direct English. Prefer short sentences and familiar words. Keep precise technical terms when they help, and use the same term for the same thing. In procedures, warnings, and requirements, spell out negatives when that makes the instruction easier to scan.
 
-This rule applies to these files and text fields:
+Accuracy rules:
 
-- `SKILL.md` files
-- references and examples
-- evaluation prompts and expected behaviors
-- `agents/openai.yaml` interface text
-- the repository README
-- code comments, docstrings, and user-facing diagnostic text
-
-Use these writing rules:
-
-- Use short, direct sentences.
-- Use active voice.
-- Put one instruction in each sentence.
-- Use one term for one concept.
-- Use the same term in all files that describe that concept.
-- Do not use contractions.
-- Do not use idioms, metaphors, or promotional language.
-- Do not use `should` for a requirement or recommendation. Use `must` for a requirement. Use an imperative verb for an instruction or recommendation.
 - Keep exact technical names, identifiers, commands, paths, and quoted user text when accuracy requires them.
 - Preserve a user prompt in an evaluation when its natural wording is part of the test.
 
